@@ -5,14 +5,66 @@
 
 This repository contains a collection of GitHub Actions workflows for building and testing various types of projects. The workflows are designed to be used as-is or as a starting point for your own projects.
 
-## Build OCI Image
+The following GitHub Actions workflows are provided by this repository:
+
+- [Build OCI Image](#build-oci-image-build-oci-imageyaml)
+
+## Build OCI Image (_build-oci-image.yaml_)
 
 This workflow builds a Docker image and pushes it to an OCI registry.
 
+### Usage
+
+```yaml
+jobs:
+  workflow:
+    name: Workflow
+    uses: action-stars/build-workflows/.github/workflows/build-oci-image.yaml@<COMMIT_SHA> # <VERSION>
+    permissions:
+      artifact-metadata: write
+      attestations: write
+      contents: write
+      id-token: write
+      packages: write
+      security-events: write
+    with:
+      name: <IMAGE_NAME>
+      repository: <REPOSITORY>
+      dockerfile: ./Dockerfile
+```
+
+<!-- actdocs:start:build-oci-image -->
+### Inputs
+
+| Name | Description | Type | Default | Required |
+| :--- | :---------- | :--- | :------ | :------: |
+| dockerfile | Path to the Dockerfile to build. | `string` | n/a | yes |
+| name | Name of the image to build. | `string` | n/a | yes |
+| repository | The GHCR repository to build the image in. | `string` | n/a | yes |
+| annotations | Annotations to apply to the manifest image; as multi-line values in the format `<key>=<value>`. | `string` | `` | no |
+| artifacts_pattern | Pattern to match artifacts that should be downloaded to be used for image building. The path where these artifacts are downloaded to is available in the `WORKFLOW_ARTIFACTS` build argument. | `string` | `` | no |
+| context | Path to the context to build the image in. | `string` | `.` | no |
+| labels | Labels to apply to the image; as multi-line values in the format `<key>=<value>`. | `string` | `` | no |
+| platforms | Platforms to build the image for; as comma separated values. | `string` | `linux/amd64,linux/arm64` | no |
+| push_image | Whether to push the image to the registry. | `boolean` | `true` | no |
+| push_sarif | Whether to push the SARIF files for GitHub Security. | `boolean` | `true` | no |
+| push_sbom | Whether to push the SBOM to the GitHub dependency submission. | `boolean` | `true` | no |
+| scan_image | Whether to scan the image with Grype. | `boolean` | `true` | no |
+| tags | Tags to apply to the image; as comma separated values. If no tags are provided then a tag will be created from the Git short SHA. | `string` | `` | no |
+
+### Outputs
+
+| Name | Description |
+| :--- | :---------- |
+| digest | Digest of the manifest image created. |
+| image | Full name of the manifest image created. |
+| platform_digests | Digests of the images created for each platform. |
+| tags | Tags applied to the manifest image created. |
+
 ### Permissions
 
-| PERMISSION | SCOPE |
-|------------|-------|
+| Scope | Access |
+| :--- | :---- |
 | artifact-metadata | write |
 | attestations | write |
 | contents | write |
@@ -20,45 +72,4 @@ This workflow builds a Docker image and pushes it to an OCI registry.
 | packages | write |
 | security-events | write |
 
-<!-- MERGE:START:build-oci-image - Do not remove or modify this section -->
-### Secrets
-
-<!-- AUTO-DOC-SECRETS:START - Do not remove or modify this section -->
-No secrets.
-<!-- AUTO-DOC-SECRETS:END -->
-
-### Inputs
-
-<!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
-
-|       INPUT       |  TYPE   | REQUIRED |           DEFAULT           |                                                                                          DESCRIPTION                                                                                          |
-|-------------------|---------|----------|-----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|    annotations    | string  |  false   |                             |                                                Annotations to apply to the manifest image; as multi-line values in the format `<key>=<value>`.                                                |
-| artifacts_pattern | string  |  false   |                             | Pattern to match artifacts that should be downloaded to be used for image building. The path where these artifacts are downloaded to is available in the `WORKFLOW_ARTIFACTS` build argument. |
-|      context      | string  |  false   |            `"."`            |                                                                          Path to the context to build the image in.                                                                           |
-|    dockerfile     | string  |   true   |                             |                                                                               Path to the Dockerfile to build.                                                                                |
-|      labels       | string  |  false   |                             |                                                       Labels to apply to the image; as multi-line values in the format `<key>=<value>`.                                                       |
-|       name        | string  |   true   |                             |                                                                                  Name of the image to build.                                                                                  |
-|     platforms     | string  |  false   | `"linux/amd64,linux/arm64"` |                                                                 Platforms to build the image for; as comma separated values.                                                                  |
-|    push_image     | boolean |  false   |           `true`            |                                                                          Whether to push the image to the registry.                                                                           |
-|    push_sarif     | boolean |  false   |           `true`            |                                                                     Whether to push the SARIF files for GitHub Security.                                                                      |
-|     push_sbom     | boolean |  false   |           `true`            |                                                                 Whether to push the SBOM to the GitHub dependency submission.                                                                 |
-|    repository     | string  |   true   |                             |                                                                          The GHCR repository to build the image in.                                                                           |
-|    scan_image     | boolean |  false   |           `true`            |                                                                             Whether to scan the image with Grype.                                                                             |
-|       tags        | string  |  false   |                             |                               Tags to apply to the image; as comma separated values. If no tags are provided then a tag will be created from the Git short SHA.                               |
-
-<!-- AUTO-DOC-INPUT:END -->
-
-### Outputs
-
-<!-- AUTO-DOC-OUTPUT:START - Do not remove or modify this section -->
-
-|      OUTPUT      |                   DESCRIPTION                    |
-|------------------|--------------------------------------------------|
-|      digest      |      Digest of the manifest image created.       |
-|      image       |     Full name of the manifest image created.     |
-| platform_digests | Digests of the images created for each platform. |
-|       tags       |   Tags applied to the manifest image created.    |
-
-<!-- AUTO-DOC-OUTPUT:END -->
-<!-- MERGE:END:build-oci-image - Do not remove or modify this section -->
+<!-- actdocs:end:build-oci-image -->
